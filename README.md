@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # 🚗 RideMatch GIS – Step-by-Step Backend Development Roadmap
 
 This guide breaks down the **RideMatch GIS** backend (FastAPI + PostgreSQL/PostGIS + OpenStreetMap + OSRM) into sequential, manageable phases. Every step maps to a feature (`F01`–`F08`) and includes **exact search terms** so you know what to look up when coding.
