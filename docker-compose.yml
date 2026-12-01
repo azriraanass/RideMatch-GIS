@@ -1,0 +1,58 @@
+services:
+  db:
+    image: postgis/postgis:16-3.5
+    container_name: ridematch-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ridematch
+      POSTGRES_USER: ridematch_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - ridematch_data:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ridematch_user -d ridematch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ridematch-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "127.0.0.1:5051:80"
+    volumes:
+      - ridematch_pgadmin_data:/var/lib/pgadmin
+      - ./servers.json:/pgadmin4/servers.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    profiles: ["backend"]
+    build: ./ridematch-backend
+    container_name: ridematch-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ridematch_user:${DB_PASSWORD}@db:5432/ridematch
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - ./ridematch-backend:/code
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  ridematch_data:
+  ridematch_pgadmin_data:
