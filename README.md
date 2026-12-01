@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚗 RideMatch GIS – Step-by-Step Backend Development Roadmap
 
 This guide breaks down the **RideMatch GIS** backend (FastAPI + PostgreSQL/PostGIS + OpenStreetMap + OSRM) into sequential, manageable phases. Every step maps to a feature (`F01`–`F08`) and includes **exact search terms** so you know what to look up when coding.
@@ -399,3 +400,6 @@ Make sure the backend talks smoothly with Vue, answers fast, and is tested befor
 
 ### ✅ Done When
 `pytest` passes, the Postman collection runs without errors, and the whole flow (publish → search → book) works from Swagger.
+=======
+# RideMatch-GIS
+>>>>>>> origin/main
