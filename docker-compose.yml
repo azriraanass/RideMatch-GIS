@@ -11,7 +11,6 @@ services:
       - "127.0.0.1:5434:5432"
     volumes:
       - ridematch_data:/var/lib/postgresql/data
-      - ./database:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ridematch_user -d ridematch"]
       interval: 5s
@@ -23,11 +22,15 @@ services:
     image: dpage/pgadmin4:latest
     container_name: ridematch-pgadmin
     restart: unless-stopped
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@example.com
       PGADMIN_DEFAULT_PASSWORD: admin
       PGADMIN_CONFIG_SERVER_MODE: "False"
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED: "False"
     ports:
       - "127.0.0.1:5051:80"
     volumes:
